@@ -210,7 +210,7 @@ window.__FH_CARDS__ = {"A_love": {"title": "آس دل ♥", "core": "آس دل �
         <div class="crystalWrap">
           <div class="crystal" id="crystal" role="button" aria-label="گوی کریستال"></div>
           <div class="progress"><i id="prog"></i></div>
-          <div class="crystalHint">۵ ثانیه بمال… تا نوار پر شه و درِ فال‌ها باز شه 👇</div>
+          <div class="crystalHint">یه لمس کوچولو… تا درِ فال‌ها باز شه 👇</div>
         </div>
         <button class="btn ghost full" id="btnGoMenu">ورود سریع به فال‌ها</button>
       </section>
@@ -242,7 +242,7 @@ window.__FH_CARDS__ = {"A_love": {"title": "آس دل ♥", "core": "آس دل �
       <section class="card padded">
         <div class="kicker">امروز: ${today}</div>
         <div class="h1">کدوم فال رو می‌خوای بگیری؟</div>
-        <div class="p muted">هر فال: اول «نیت» + ۵ ثانیه کریستال + بعد «فال رو بگیر». خروجی‌ها دقیق و بلند، با موتور ترکیب.</div>
+        <div class="p muted">هر فال: اول «نیت» + بعد «فال رو بگیر». خروجی‌ها دقیق و بلند، با موتور ترکیب.</div>
         <div class="hr"></div>
         <div class="row">
           <div class="chips"><span class="chip">استریک: ${streak.count} روز</span><span class="chip">فال روزانه</span></div>
@@ -275,18 +275,18 @@ window.__FH_CARDS__ = {"A_love": {"title": "آس دل ♥", "core": "آس دل �
       <section class="card padded">
         <div class="kicker">${title}</div>
         <div class="h1">اول نیت کن ✨</div>
-        <div class="p muted">۱) سه نفس عمیق • ۲) نیتت رو یک جمله بنویس • ۳) ۵ ثانیه کریستال رو نگه دار • ۴) «فال رو بگیر»</div>
+        <div class="p muted">۱) سه نفس عمیق • ۲) نیتت رو یک جمله بنویس • ۳) روی گوی کریستال یه لمس کوچولو • ۴) «فال رو بگیر»</div>
         <div class="hr"></div>
         <label class="fieldLabel">جمله‌ی نیت (اختیاری ولی خیلی مؤثر)</label>
         <input id="niyatInput" class="input" maxlength="120" placeholder="مثلاً: «آیا این تصمیم به نفع من هست؟»"/>
         <div class="crystalWrap" style="margin-top:8px">
           <div class="crystal" id="ritualCrystal" role="button"></div>
-          <div class="progress"><i id="ritualProg"></i></div>
-          <div class="crystalHint">۵ ثانیه نگه دار تا کامل شه…</div>
+          
+          <div class="crystalHint">کافیه لمسش کنی…</div>
         </div>
-        <div class="actions" style="margin-top:10px">
+        <div class="actions" style="margin-top:10px; position:sticky; bottom:12px; background:linear-gradient(180deg, rgba(0,0,0,0), rgba(7,14,34,0.65)); padding-top:10px; backdrop-filter: blur(6px);">
           <button class="btn ghost" id="btnBack">بازگشت</button>
-          <button class="btn primary" id="btnDraw" disabled>فال رو بگیر ✨</button>
+          <button class="btn primary full" id="btnDraw">فال رو بگیر ✨</button>
           <button class="btn ghost" id="btnReset">ریست انرژی</button>
           <button class="btn ghost" id="btnProfile">پروفایل</button>
         </div>
@@ -294,10 +294,7 @@ window.__FH_CARDS__ = {"A_love": {"title": "آس دل ♥", "core": "آس دل �
     `;
     $("#btnBack").addEventListener("click",()=>nav("menu"));
     $("#btnProfile").addEventListener("click",()=>openSheet(sheetSettings));
-    const crystal=$("#ritualCrystal"), prog=$("#ritualProg"), btnDraw=$("#btnDraw");
-    let unlocked=true;
-    prog.style.width="100%";
-    btnDraw.disabled=false;
+    const crystal=$("#ritualCrystal"), btnDraw=$("#btnDraw");
 
     const sparkle=()=>{
       crystal.classList.add("spark");
