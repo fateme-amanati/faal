@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2a6f" />
+  <title>فال‌خونه‌ی آبی ✨</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <div class="brandTitle">فال‌خونه‌ی آبی</div>
+        <div class="brandSub">جادویی، تمیز، موبایل‌پسند</div>
+      </div>
+    </div>
+    <div class="topActions">
+      <button class="iconBtn" id="btnSettings" title="تنظیمات" aria-label="تنظیمات"><span class="i">⚙️</span></button>
+      <button class="iconBtn" id="btnHistory" title="تاریخچه" aria-label="تاریخچه"><span class="i">📜</span></button>
+    </div>
+  </header>
+  <main id="app" class="app" role="main"></main>
+  <div class="sheetBackdrop hidden" id="sheetBackdrop"></div>
+
+  <section class="sheet hidden" id="sheetSettings" role="dialog" aria-modal="true" aria-label="تنظیمات">
+    <div class="sheetHeader">
+      <div class="sheetTitle">تنظیمات</div>
+      <button class="iconBtn" id="btnCloseSettings" aria-label="بستن">✕</button>
+    </div>
+    <div class="sheetBody">
+      <div class="card soft">
+        <div class="row">
+          <div class="label">حالت شب</div>
+          <label class="switch"><input type="checkbox" id="toggleNight"><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <div class="label">صداهای ظریف</div>
+          <label class="switch"><input type="checkbox" id="toggleSound"><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <div class="label">ویبره (موبایل)</div>
+          <label class="switch"><input type="checkbox" id="toggleHaptics"><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <div class="label">لحن</div>
+          <select id="selectTone" class="select">
+            <option value="kind">مهربون</option>
+            <option value="serious">جدی</option>
+            <option value="playful">شوخ‌طبع</option>
+          </select>
+        </div>
+        <div class="muted small">
+          نکته: این سایت «پیشگویی قطعی» نیست و برای سرگرمی/خوداندیشی طراحی شده. اما خروجی‌ها طوری نوشته می‌شن که حس شخصی و قابل‌لمس داشته باشن.
+        </div>
+      </div>
+
+      <div class="card soft">
+        <div class="sectionTitle">پروفایل سریع (۳۰ ثانیه)</div>
+        <div class="grid2">
+          <div>
+            <label class="fieldLabel">حال کلی امروز</label>
+            <select id="profileMood" class="select">
+              <option value="neutral">😐 معمولی</option>
+              <option value="good">🙂 خوب</option>
+              <option value="low">😣 خسته/دلگیر</option>
+            </select>
+          </div>
+          <div>
+            <label class="fieldLabel">تمرکز ذهنی</label>
+            <select id="profileFocus" class="select">
+              <option value="love">عشق/رابطه</option>
+              <option value="work">درس/کار</option>
+              <option value="money">پول/ثبات</option>
+              <option value="family">خانواده</option>
+              <option value="future">آینده/تصمیم</option>
+              <option value="self">خودشناسی</option>
+            </select>
+          </div>
+          <div>
+            <label class="fieldLabel">انرژی</label>
+            <select id="profileEnergy" class="select">
+              <option value="low">کم</option>
+              <option value="mid">متوسط</option>
+              <option value="high">زیاد</option>
+            </select>
+          </div>
+          <div>
+            <label class="fieldLabel">شدت صراحت فال</label>
+            <select id="profileDirect" class="select">
+              <option value="soft">ملایم</option>
+              <option value="balanced">متعادل</option>
+              <option value="sharp">صریح</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn primary full" id="btnSaveProfile">ذخیره پروفایل ✨</button>
+      </div>
+
+      <div class="card soft">
+        <div class="sectionTitle">پشتیبان‌گیری</div>
+        <div class="grid2">
+          <button class="btn ghost full" id="btnExport">خروجی گرفتن از تاریخچه (JSON)</button>
+          <label class="btn ghost full" for="importFile">ورود فایل تاریخچه (JSON)</label>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </div>
+        <button class="btn danger full" id="btnClear">پاک کردن همه‌ی داده‌ها</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet hidden" id="sheetHistory" role="dialog" aria-modal="true" aria-label="تاریخچه">
+    <div class="sheetHeader">
+      <div class="sheetTitle">تاریخچه فال‌ها</div>
+      <button class="iconBtn" id="btnCloseHistory" aria-label="بستن">✕</button>
+    </div>
+    <div class="sheetBody">
+      <div class="card soft">
+        <div class="row gap">
+          <input id="historySearch" class="input" placeholder="جستجو در متن فال‌ها…" />
+          <select id="historyFilter" class="select">
+            <option value="all">همه</option>
+            <option value="love">احساسی</option>
+            <option value="work">کاری/درسی</option>
+            <option value="general">کلی</option>
+          </select>
+        </div>
+        <div class="small muted">روی هر آیتم بزن تا جزئیات باز شه. می‌تونی «به دلم نشست؟» هم امتیاز بدی.</div>
+      </div>
+
+      <div class="card soft">
+        <div class="sectionTitle">تم‌های پرتکرار</div>
+        <canvas id="themesChart" width="600" height="260" class="chart"></canvas>
+        <div class="small muted">این نمودار از تاریخچه‌ات ساخته می‌شه.</div>
+      </div>
+
+      <div id="historyList" class="stack"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="small muted">
+      ساخته‌شده برای سرگرمی و خوداندیشی — نه پیشگویی قطعی. ✦
+      <span class="pill">Offline/PWA</span>
+      <span class="pill">Mobile-first</span>
+      <span class="pill">Royal Blue</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
